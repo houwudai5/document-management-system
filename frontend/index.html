@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能文件资源管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 添加一个隐藏的文件输入元素用于文件上传模拟 -->
+    <input type="file" id="fileInput" style="display: none;" multiple>
+    <div class="container">
+        <header>
+            <h1>智能文件资源管理系统</h1>
+            <p class="subtitle">基于AI技术的智能文件分类、管理和同步解决方案</p>
+        </header>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3 class="feature-title">AI智能分类</h3>
+                <p class="feature-desc">利用先进的AI算法自动识别和分类您的文件，支持文档、图片、音视频等多种文件类型，让文件管理更加智能化。</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">☁️</div>
+                <h3 class="feature-title">多平台云端同步</h3>
+                <p class="feature-desc">支持阿里云、百度云、OneDrive、Google Drive等多个云存储平台，实现文件的自动同步和备份，确保数据安全。</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3 class="feature-title">智能搜索</h3>
+                <p class="feature-desc">强大的全文搜索引擎，支持按文件名、内容、标签等多种方式快速查找文件，提高工作效率。</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">实时监控</h3>
+                <p class="feature-desc">实时监控指定目录的文件变化，自动处理新增、修改、删除的文件，无需手动操作。</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">数据可视化</h3>
+                <p class="feature-desc">直观的仪表板展示文件统计信息、存储使用情况和分类分布，帮助您更好地了解文件管理状况。</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3 class="feature-title">安全保障</h3>
+                <p class="feature-desc">完善的权限控制和日志记录机制，确保文件访问的安全性，提供完整的操作审计跟踪。</p>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>开始使用智能文件管理系统</h2>
+            <p style="color: white; margin: 20px 0;">立即体验AI驱动的文件管理新时代</p>
+            <a href="/docs" class="cta-button">查看API文档</a>
+            <a href="#" onclick="alert('请通过命令行工具 smart-fm 使用系统功能')" class="cta-button" style="margin-left: 20px; background: transparent; color: white; border: 2px solid white;">命令行工具</a>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 智能文件资源管理系统. 保留所有权利.</p>
+        </footer>
+    </div>
+
+    <script>
+        // 简单的交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.feature-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

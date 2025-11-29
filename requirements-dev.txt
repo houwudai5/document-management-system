@@ -1,0 +1,9 @@
+# 开发依赖
+pytest>=6.2.5
+black>=21.9b0
+isort>=5.9.3
+flake8>=3.9.2
+mypy>=0.910
+bandit>=1.7.0
+pre-commit>=2.15.0
+pytest-cov>=2.12.1

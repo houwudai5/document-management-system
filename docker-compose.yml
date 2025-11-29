@@ -1,0 +1,88 @@
+version: '3.8'
+
+services:
+  # MongoDB数据库
+  mongodb:
+    image: mongo:5.0
+    container_name: smart_fm_mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME:-admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-password}
+    volumes:
+      - mongodb_data:/data/db
+      - ./mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    ports:
+      - "27017:27017"
+    networks:
+      - smart_fm_network
+
+  # Redis缓存
+  redis:
+    image: redis:7-alpine
+    container_name: smart_fm_redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - smart_fm_network
+
+  # 主应用服务
+  app:
+    build: .
+    container_name: smart_fm_app
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+      - redis
+    environment:
+      - DATABASE_URL=mongodb://${MONGO_USERNAME:-admin}:${MONGO_PASSWORD:-password}@mongodb:27017/smartfilemanager?authSource=admin
+      - REDIS_URL=redis://redis:6379/0
+      - SECRET_KEY=${SECRET_KEY:-your-secret-key-here}
+      - ALIYUN_ACCESS_KEY_ID=${ALIYUN_ACCESS_KEY_ID}
+      - ALIYUN_ACCESS_KEY_SECRET=${ALIYUN_ACCESS_KEY_SECRET}
+      - BAIDU_ACCESS_KEY_ID=${BAIDU_ACCESS_KEY_ID}
+      - BAIDU_ACCESS_KEY_SECRET=${BAIDU_ACCESS_KEY_SECRET}
+    volumes:
+      - ./app:/app/app
+      - ./logs:/app/logs
+      - ${HOST_WATCH_DIR:-/host/data}:/watched_data:ro
+    ports:
+      - "8000:8000"
+    networks:
+      - smart_fm_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Nginx反向代理
+  nginx:
+    image: nginx:alpine
+    container_name: smart_fm_nginx
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    networks:
+      - smart_fm_network
+
+volumes:
+  mongodb_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  smart_fm_network:
+    driver: bridge

@@ -1,0 +1,8 @@
+这是一个测试文件，用于验证filesystem MCP服务器的功能。
+测试内容包括：
+1. 文件读取
+2. 文件写入
+3. 目录列表
+4. 文件搜索
+
+This is a test file to verify filesystem MCP server functionality.
